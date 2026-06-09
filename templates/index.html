@@ -1,27 +1,40 @@
 {% extends 'base.html' %}
 {% block title %}
-Mes tâches | 
+Mes tâches |
 {% endblock title %}
+
 {% block content %}
-    <h1>Ceci est ma première application Todolist utilisant Django</h1>
 
-    <form method="post">
-    {% csrf_token %}
-        {{task_form.title}}
-        <button type="submit">Ajouter</button>    
-    </form>
+<div class="card">
+    <div class="card-header">
+        <h1 class="text-center">Mon Application Todo</h1>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="input-group mb-3">                
+                {{task_form.title}}               
+                <button type="submit" class="btn btn-primary btn-lg">AJOUTER</button>
+            </div>
+        </form>
+        <h4 class="bg-secondary text-light py-2 rounded text-center">Ma liste de Tâches </h4>
 
-    <ol>
-        {% for task in tasks %}
-            <li>
+        <ul class="list-group">
+            {% for task in tasks %}
+            <li class="list-group-item list-group-item-action">
                 {% if task.completed == True %}
-                    <strike>{{task.title}} </strike>
+                <strike>{{task.title}} </strike>
                 {% else %}
-                    {{task.title}} 
+                {{task.title}}
                 {% endif %}
-                | <a href="{% url 'update' task.id %}">Modifier</a>
-                | <a href="{% url 'delete' task.id %}">Supprimer</a>
+              <div class="float-end">
+                    <a href="{% url 'update' task.id %}" class="btn btn-sm btn-warning">Modifier</a>
+
+                    <a href="{% url 'delete' task.id %}" class="btn btn-sm btn-danger">Supprimer</a>
+                </div>
             </li>
-        {% endfor %}
-    </ol>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
 {% endblock content %}
