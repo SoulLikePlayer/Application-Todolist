@@ -11,7 +11,7 @@ Modifier une tâche |
         <form method="post">
             {% csrf_token %}
             <div class="input-group mb-3">
-                <div class="input-group-text" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Tâche réalisée">
+                <div id="completed" class="input-group-text" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Tâche réalisée">
                     {{edit_task_form.completed}}
                 </div>
                 {{edit_task_form.title}}
