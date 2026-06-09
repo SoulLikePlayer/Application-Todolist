@@ -27,3 +27,11 @@ def update(request, pk):
             return redirect("index")
     
     return render(request, "update.html", {"edit_task_form": form})
+
+
+def delete(request, pk):
+    task = Task.objects.get(id=pk)
+    if request.method == "POST":
+        task.delete()
+        return redirect("index")
+    return render(request, "delete.html", {"task": task})
